@@ -17,7 +17,14 @@ jobs:
     permissions:
       contents: read
     steps:
+      # RELEASE_TOKEN, not the default GITHUB_TOKEN: `git push` below uses
+      # the credential checkout persists, whatever GH_TOKEN a step sets. The
+      # default one can't write here (contents: read), and a branch it pushed
+      # wouldn't trigger build.yml's pull_request check anyway (recursion
+      # prevention), leaving auto-merge nothing to wait on.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.RELEASE_TOKEN }}
 
       - name: Compare pinned version against the latest upstream release
         id: check
@@ -34,11 +41,6 @@ jobs:
             echo "up-to-date=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # RELEASE_TOKEN, not the default GITHUB_TOKEN: a GITHUB_TOKEN-pushed
-      # branch doesn't trigger other workflows (recursion prevention), which
-      # would leave build.yml's pull_request check never firing on this
-      # pull request. It's also what lets the auto-merge step below work at
-      # all - the check it's waiting on has to actually run first.
       - name: Open a pull request bumping the pin
         if: steps.check.outputs.up-to-date == 'false'
         id: pr
