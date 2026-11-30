@@ -13,6 +13,7 @@ Changes are almost always one of:
 ```sh
 docker build -t ltex-cli-plus:local .
 docker run --rm -v "$PWD:/work" -w /work ltex-cli-plus:local --help
+./tests/smoke-test.sh ltex-cli-plus:local
 ```
 
 The workflows have tests of their own:
@@ -25,8 +26,8 @@ The workflows have tests of their own:
 
 Every change lands through a pull request - see the repo's branch protection
 for the mechanics. `.github/workflows/build.yml` builds the image on every
-pull request without pushing it, so a broken `Dockerfile` fails the check
-before merge.
+pull request and smoke tests it without pushing it, so a broken image fails
+the check before merge.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/):
 a `fix:` for anything that changes what ships in the image (the `Dockerfile`,

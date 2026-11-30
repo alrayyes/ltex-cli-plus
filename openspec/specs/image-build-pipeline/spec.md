@@ -17,14 +17,19 @@ The system SHALL build a Debian-based container image bundling
 #### Scenario: Pull request
 
 - **WHEN** a pull request changes the Dockerfile or its build context
-- **THEN** the image builds without being pushed, so a broken Dockerfile
-  fails the check before merge
+- **THEN** the image builds and is smoke tested without being pushed, so a
+  broken image fails the check before merge
 
 #### Scenario: Merge to main
 
 - **WHEN** a commit lands on `main`
 - **THEN** the image builds and pushes to `ghcr.io`, tagged with the pinned
   LTeX version and `latest`, with a build-provenance attestation
+
+#### Scenario: The built image can't check prose
+
+- **WHEN** the built image fails on clean prose, or passes a spelling mistake
+- **THEN** the build fails and nothing is pushed
 
 ### Requirement: Checkout-ready image
 

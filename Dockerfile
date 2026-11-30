@@ -2,7 +2,7 @@
 # glibc-linked - it dies on musl before it reads a word.
 FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
 
-ARG LTEX_VERSION=18.7.0
+ARG LTEX_VERSION=19.0.0
 
 # git and nodejs stay installed (not purged below): every consuming repo's CI
 # runs this image as a `container:` job, and actions/checkout needs both to
