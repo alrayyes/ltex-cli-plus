@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.4...v1.0.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump debian from `734a72b` to `e67eeea` ([#40](https://github.com/alrayyes/ltex-cli-plus/issues/40)) ([e5a4f7a](https://github.com/alrayyes/ltex-cli-plus/commit/e5a4f7ae23f3988ee06d870d9521fb9808141fbc))
+
 ## [1.0.4](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.3...v1.0.4) (2026-11-16)
 
 
