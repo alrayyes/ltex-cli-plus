@@ -34,7 +34,7 @@ The entrypoint is `ltex-cli-plus` itself - run it the same way you would the
 unpacked binary:
 
 ```sh
-docker run --rm -v "$PWD:/work" -w /work ghcr.io/alrayyes/ltex-cli-plus:18.7.0 \
+docker run --rm -v "$PWD:/work" -w /work ghcr.io/alrayyes/ltex-cli-plus:19.0.0 \
   --client-configuration=.ltex.json README.md
 ```
 
