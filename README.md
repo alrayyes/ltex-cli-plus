@@ -27,6 +27,9 @@ ghcr.io/alrayyes/ltex-cli-plus:<ltex-ls-plus version>
 ghcr.io/alrayyes/ltex-cli-plus:latest
 ```
 
+Nothing is published until `tests/smoke-test.sh` shows the build passing clean
+prose and failing a spelling mistake.
+
 The entrypoint is `ltex-cli-plus` itself - run it the same way you would the
 unpacked binary:
 

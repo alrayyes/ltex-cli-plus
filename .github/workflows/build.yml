@@ -49,13 +49,25 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # A pull request builds without pushing, so a broken Dockerfile fails
-      # the check without publishing anything.
+      # Built into the runner's own Docker first, so the smoke test gates
+      # both the pull request and the publish. The build below reuses these
+      # layers, so what gets pushed is what was tested.
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        id: build
         with:
           context: .
-          push: ${{ github.event_name == 'push' }}
+          load: true
+          tags: ltex-cli-plus:smoke
+
+      - name: Smoke test the image
+        run: ./tests/smoke-test.sh ltex-cli-plus:smoke
+
+      # Only on push to main: a pull request publishes nothing.
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        id: build
+        if: github.event_name == 'push'
+        with:
+          context: .
+          push: true
           tags: |
             ghcr.io/alrayyes/ltex-cli-plus:${{ steps.version.outputs.version }}
             ghcr.io/alrayyes/ltex-cli-plus:latest
