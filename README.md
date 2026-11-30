@@ -56,8 +56,10 @@ container.
 The pinned version lives in `Dockerfile`'s `ARG LTEX_VERSION`.
 `.github/workflows/check-upstream.yml` runs weekly, compares that pin
 against `ltex-plus/ltex-ls-plus`'s latest release, and opens a pull request
-when it's fallen behind. `.github/workflows/build.yml` builds and pushes the
-image on every push to `main`, tagged with the version and `latest`.
+when it's fallen behind. It pushes that branch with the `RELEASE_TOKEN`
+secret, which needs write access to contents and pull requests.
+`.github/workflows/build.yml` builds and pushes the image on every push to
+`main`, tagged with the version and `latest`.
 
 A consuming repo's own Renovate (or Dependabot) picks up the new image tag
 from there the same way it tracks any other pinned Docker image - there's

@@ -15,6 +15,12 @@ docker build -t ltex-cli-plus:local .
 docker run --rm -v "$PWD:/work" -w /work ltex-cli-plus:local --help
 ```
 
+The workflows have tests of their own:
+
+```sh
+./tests/check-upstream-test.sh
+```
+
 ## Opening a pull request
 
 Every change lands through a pull request - see the repo's branch protection
@@ -37,8 +43,8 @@ and a routine `check-upstream.yml` version bump auto-merge themselves once
 their checks pass - the same standing exception any Dependabot pull request
 gets.
 
-The release job needs a `RELEASE_TOKEN` Actions secret (a real PAT, not the
-default `GITHUB_TOKEN` - a bot-authored push doesn't trigger other
-workflows, which would otherwise leave the release pull request's own checks
-never running). Without it the release job fails outright rather than
-silently skipping.
+The release job and `check-upstream.yml` need a `RELEASE_TOKEN` Actions
+secret (a real PAT, not the default `GITHUB_TOKEN` - a bot-authored push
+doesn't trigger other workflows, which would otherwise leave their pull
+requests' own checks never running). Without it both fail outright rather
+than silently skipping.

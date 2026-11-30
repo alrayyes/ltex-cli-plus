@@ -27,6 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Test the workflows
+        run: ./tests/check-upstream-test.sh
+
       - name: hadolint
         run: |
           docker run --rm -i -v "$PWD/.hadolint.yaml:/.hadolint.yaml" \
