@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.5...v1.0.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump ltex-ls-plus from 18.7.0 to 19.0.0 ([#45](https://github.com/alrayyes/ltex-cli-plus/issues/45)) ([37c9661](https://github.com/alrayyes/ltex-cli-plus/commit/37c9661e42a7e2649c744d002ae9689138915907)), closes [#41](https://github.com/alrayyes/ltex-cli-plus/issues/41)
+
 ## [1.0.5](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.4...v1.0.5) (2026-11-30)
 
 
