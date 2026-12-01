@@ -1,0 +1,60 @@
+# docs.yml lints this repo's prose with the image this repo publishes, pinned
+# by version and digest. Dependabot's github-actions ecosystem only updates
+# `uses:`, never a job's container.image, and check-upstream.yml can't do it in
+# the version bump itself: the digest doesn't exist until that bump has merged
+# and published. So this proposes the pin afterwards.
+name: docs image pin
+
+on:
+  schedule:
+    # Six hours after check-upstream.yml, so a version it bumped that morning
+    # has had time to merge and publish.
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # RELEASE_TOKEN, not the default GITHUB_TOKEN: the push below changes a
+      # workflow file, which GITHUB_TOKEN can never do, and a pull request it
+      # opened wouldn't run its checks. The token needs write access to
+      # contents, pull requests and workflows.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.RELEASE_TOKEN }}
+
+      - name: Pin the published image
+        run: ./.github/scripts/bump-docs-image.sh
+
+      # No auto-merge: the docs workflow's ltex job isn't a required check, so
+      # it could merge a pin the new image fails on.
+      - name: Open a pull request with the new pin
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            exit 0
+          fi
+          version=$(grep -m1 '^ARG LTEX_VERSION=' Dockerfile | cut -d= -f2)
+          branch="ci/docs-image-$version"
+          # Already proposed: pushing again would only rerun its checks.
+          if [ -n "$(gh pr list --head "$branch" --json url -q '.[0].url')" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          title="ci(deps): lint the docs with ltex-cli-plus $version"
+          git commit -am "$title"
+          git push origin "$branch" --force
+          gh pr create --title "$title" --label dependencies --label github_actions \
+            --body "ghcr.io/alrayyes/ltex-cli-plus:$version is published. This moves the image \`docs.yml\` lints with to it. Merge once the \`ltex\` job passes."
