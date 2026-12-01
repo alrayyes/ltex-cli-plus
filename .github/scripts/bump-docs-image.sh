@@ -11,6 +11,11 @@ workflow=${2:-.github/workflows/docs.yml}
 repo=alrayyes/ltex-cli-plus
 
 version=$(grep -m1 '^ARG LTEX_VERSION=' "$dockerfile" | cut -d= -f2)
+if [ -z "$version" ]; then
+  echo "no ARG LTEX_VERSION in $dockerfile" >&2
+  exit 1
+fi
+
 pin="image: ghcr\.io/$repo:\([^@ ]*\)@sha256:[0-9a-f]\{64\}"
 pinned=$(sed -n "s|.*$pin.*|\1|p" "$workflow")
 

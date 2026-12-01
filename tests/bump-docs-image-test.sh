@@ -16,12 +16,13 @@ cat >"$tmp/bin/curl" <<'STUB'
 #!/bin/sh
 case "$*" in
 *ghcr.io/token*) echo '{"token":"anonymous"}' ;;
-*/manifests/*)
+*application/vnd.oci.image.index.v1+json*/manifests/19.0.0)
 	printf 'HTTP/2 %s \r\n' "$STUB_STATUS"
 	if [ -n "$STUB_DIGEST" ]; then
 		printf 'docker-content-digest: %s\r\n' "$STUB_DIGEST"
 	fi
 	;;
+*/manifests/*) printf 'HTTP/2 404 \r\n' ;;
 *) exit 2 ;;
 esac
 STUB
@@ -67,6 +68,10 @@ pinned 18.7.0 "$old" || fail "a registry error must leave the pin alone"
 fixture 19.0.0 18.7.0
 ! run 200 "" || fail "a response with no digest must fail"
 pinned 18.7.0 "$old" || fail "a response with no digest must leave the pin alone"
+
+fixture 19.0.0 18.7.0
+echo 'FROM debian' >"$tmp/Dockerfile"
+! run 404 "" || fail "a Dockerfile naming no version must fail"
 
 fixture 19.0.0 18.7.0
 echo '      image: debian' >"$tmp/docs.yml"
