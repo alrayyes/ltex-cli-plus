@@ -38,6 +38,13 @@ docker run --rm -v "$PWD:/work" -w /work ghcr.io/alrayyes/ltex-cli-plus:19.0.0 \
   --client-configuration=.ltex.json README.md
 ```
 
+It doesn't need root. A read-only mount is enough, so you can run it as yourself:
+
+```sh
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work:ro" -w /work \
+  ghcr.io/alrayyes/ltex-cli-plus:19.0.0 --client-configuration=.ltex.json README.md
+```
+
 ### Why the image also ships `git` and `node`
 
 A CI job that runs `container: <image>` (GitHub Actions and Forgejo Actions
