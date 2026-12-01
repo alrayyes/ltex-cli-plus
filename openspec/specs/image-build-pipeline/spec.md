@@ -58,6 +58,23 @@ has no way to see an unrelated project's releases.
 - **THEN** a pull request opens bumping the pin, and auto-merges once its
   checks pass
 
+### Requirement: Docs lint image tracking
+
+The system SHALL propose moving the image `docs.yml` lints with to the
+version the `Dockerfile` names, pinned by digest, once that version is
+published.
+
+#### Scenario: A later version is published
+
+- **WHEN** the weekly check runs and `docs.yml` pins an older version than the
+  published one the `Dockerfile` names
+- **THEN** a pull request opens moving the pin, and waits for a manual merge
+
+#### Scenario: The version isn't published yet
+
+- **WHEN** the registry has no image for the version the `Dockerfile` names
+- **THEN** the pin stays and the check succeeds
+
 ### Requirement: Self-releasing repo
 
 The system SHALL release itself from Conventional Commits on `main`,

@@ -64,6 +64,13 @@ secret, which needs write access to contents and pull requests.
 `.github/workflows/build.yml` builds and pushes the image on every push to
 `main`, tagged with the version and `latest`.
 
+`.github/workflows/docs.yml` lints this repo's own prose with the published
+image, pinned by version and digest. `.github/workflows/docs-image.yml` runs
+weekly and opens a pull request moving that pin once the `Dockerfile`'s
+version is published. That pull request waits for a manual merge. Its
+`RELEASE_TOKEN` also needs write access to workflows, since the pin lives in
+one.
+
 A consuming repo's own Renovate (or Dependabot) picks up the new image tag
 from there the same way it tracks any other pinned Docker image - there's
 nothing repo-specific to configure on this end.

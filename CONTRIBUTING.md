@@ -20,6 +20,7 @@ The workflows have tests of their own:
 
 ```sh
 ./tests/check-upstream-test.sh
+./tests/bump-docs-image-test.sh
 ```
 
 ## Opening a pull request
@@ -44,8 +45,9 @@ and a routine `check-upstream.yml` version bump auto-merge themselves once
 their checks pass - the same standing exception any Dependabot pull request
 gets.
 
-The release job and `check-upstream.yml` need a `RELEASE_TOKEN` Actions
-secret (a real PAT, not the default `GITHUB_TOKEN` - a bot-authored push
-doesn't trigger other workflows, which would otherwise leave their pull
-requests' own checks never running). Without it both fail outright rather
-than silently skipping.
+The release job, `check-upstream.yml` and `docs-image.yml` need a
+`RELEASE_TOKEN` Actions secret (a real PAT, not the default `GITHUB_TOKEN` - a
+bot-authored push doesn't trigger other workflows, which would otherwise leave
+their pull requests' own checks never running). `docs-image.yml` changes a
+workflow file, so the token needs write access to workflows too. Without it all
+three fail outright rather than silently skipping.
