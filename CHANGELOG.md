@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.6...v1.0.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* let the image run as any user ([#51](https://github.com/alrayyes/ltex-cli-plus/issues/51)) ([3ae35f0](https://github.com/alrayyes/ltex-cli-plus/commit/3ae35f07a414fcb74c6bda61e3f90f29e7693e92)), closes [#50](https://github.com/alrayyes/ltex-cli-plus/issues/50)
+
 ## [1.0.6](https://github.com/alrayyes/ltex-cli-plus/compare/v1.0.5...v1.0.6) (2026-11-30)
 
 
