@@ -31,6 +31,7 @@ jobs:
         run: |
           ./tests/check-upstream-test.sh
           ./tests/bump-docs-image-test.sh
+          ./tests/publish-version-test.sh
 
       - name: hadolint
         run: |

@@ -25,7 +25,11 @@ the same grammar check.
 ```text
 ghcr.io/alrayyes/ltex-cli-plus:<ltex-ls-plus version>
 ghcr.io/alrayyes/ltex-cli-plus:latest
+ghcr.io/alrayyes/ltex-cli-plus:<ltex-ls-plus version>-fix1
 ```
+
+A `-fix1` tag is an older release rebuilt with the current `Dockerfile`, for
+when the bare tag predates a fix to it (see `CONTRIBUTING.md`).
 
 Nothing is published until `tests/smoke-test.sh` shows the build passing clean
 prose and failing a spelling mistake.
