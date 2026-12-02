@@ -21,6 +21,7 @@ The workflows have tests of their own:
 ```sh
 ./tests/check-upstream-test.sh
 ./tests/bump-docs-image-test.sh
+./tests/publish-version-test.sh
 ```
 
 ## Opening a pull request
@@ -34,6 +35,17 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 a `fix:` for anything that changes what ships in the image (the `Dockerfile`,
 the pinned `LTEX_VERSION`), `ci:` for pipeline-only changes, `chore:`/`docs:`
 for everything else.
+
+## Publishing an older version
+
+When the latest upstream release is broken and a consumer has to stay on an earlier
+one, but the image already published under that version predates a Dockerfile fix,
+run the `publish a pinned version` workflow (`publish-version.yml`) with the
+`version` input, for example `gh workflow run publish-version.yml -f version=18.7.0`.
+It builds the current Dockerfile with that `LTEX_VERSION`, smoke tests it, and
+pushes `<version>-fix1` with build provenance. It never moves the bare `<version>`
+tag or `latest`, and the Dockerfile pin is unchanged, so `check-upstream.yml` is
+unaffected.
 
 ## Releases
 
