@@ -1,6 +1,6 @@
 # Debian, not Alpine: ltex-ls-plus ships its own JRE, and that JRE is
 # glibc-linked - it dies on musl before it reads a word.
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 ARG LTEX_VERSION=19.0.0
 
