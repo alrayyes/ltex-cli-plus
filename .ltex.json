@@ -16,7 +16,7 @@
 			]
 		},
 		"disabledRules": {
-			"en-GB": ["PASSIVE_VOICE", "UPPERCASE_SENTENCE_START"]
+			"en-GB": ["PASSIVE_VOICE", "UPPERCASE_SENTENCE_START", "DATE_NEW_YEAR"]
 		}
 	}
 }
